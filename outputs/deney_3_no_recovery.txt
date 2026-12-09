@@ -1,0 +1,63 @@
+[     0.000 ms] START seconds=60 workers=9 quiet=0 recovery=0
+[     0.369 ms] LOCK C1 A
+[     0.371 ms] wait_empty C1 A
+[     0.372 ms] UNLOCK C1 A
+[     0.456 ms] LOCK C2 B
+[     0.459 ms] wait_empty C2 B
+[     0.460 ms] UNLOCK C2 B
+[     0.768 ms] LOCK C3 A
+[     0.771 ms] wait_empty C3 A
+[     0.773 ms] UNLOCK C3 A
+[     0.856 ms] LOCK C4 A
+[     0.858 ms] wait_empty C4 A
+[     0.858 ms] UNLOCK C4 A
+[     0.974 ms] LOCK C5 B
+[     0.976 ms] wait_empty C5 B
+[     0.977 ms] UNLOCK C5 B
+[    11.126 ms] wait_lock P4 B
+[    11.132 ms] LOCK P2 A
+[    11.136 ms] PUT P2 A value=1 size=1
+[    11.138 ms] LOCK P3 B
+[    11.142 ms] PUT P3 B value=2 size=1
+[    11.144 ms] UNLOCK P2 A
+[    11.149 ms] UNLOCK P3 B
+[    11.151 ms] LOCK P4 B
+[    11.152 ms] PUT P4 B value=3 size=2
+[    11.154 ms] UNLOCK P4 B
+[    11.158 ms] LOCK C5 B
+[    11.159 ms] GET C5 B value=2 size=1
+[    11.160 ms] UNLOCK C5 B
+[    11.164 ms] LOCK C2 B
+[    11.169 ms] LOCK P1 A
+[    11.177 ms] PUT P1 A value=4 size=2
+[    11.187 ms] UNLOCK P1 A
+[    11.195 ms] LOCK C3 A
+[    11.196 ms] GET C3 A value=1 size=1
+[    11.196 ms] UNLOCK C3 A
+[    11.199 ms] LOCK C1 A
+[    22.090 ms] wait_lock C3 A
+[    22.099 ms] wait_lock C1 B
+[    22.105 ms] wait_lock P1 A
+[    22.191 ms] wait_lock C2 A
+[    22.207 ms] wait_lock C5 B
+[    22.212 ms] wait_lock P2 A
+[    22.216 ms] wait_lock P3 B
+[    22.221 ms] wait_lock P4 B
+[    23.081 ms] DEADLOCK C1 -> C2 -> C1
+[    23.084 ms] STOP
+[    44.066 ms] UNLOCK C1 A
+[    44.101 ms] UNLOCK C2 B
+[    44.123 ms] LOCK C4 A
+[    44.127 ms] UNLOCK C4 A
+THREAD P1 gets=0 puts=1 empty_ms=0.000 full_ms=0.000 lock_ms=21.959 blocked_ms=21.959
+THREAD P2 gets=0 puts=1 empty_ms=0.000 full_ms=0.000 lock_ms=21.821 blocked_ms=21.821
+THREAD P3 gets=0 puts=1 empty_ms=0.000 full_ms=0.000 lock_ms=21.820 blocked_ms=21.820
+THREAD P4 gets=0 puts=1 empty_ms=0.000 full_ms=0.000 lock_ms=21.843 blocked_ms=21.843
+THREAD C1 gets=0 puts=0 empty_ms=10.828 full_ms=0.000 lock_ms=21.975 blocked_ms=32.802
+THREAD C2 gets=0 puts=0 empty_ms=10.705 full_ms=0.000 lock_ms=21.875 blocked_ms=32.580
+THREAD C3 gets=1 puts=0 empty_ms=10.423 full_ms=0.000 lock_ms=21.979 blocked_ms=32.402
+THREAD C4 gets=0 puts=0 empty_ms=43.265 full_ms=0.000 lock_ms=0.000 blocked_ms=43.265
+THREAD C5 gets=1 puts=0 empty_ms=10.181 full_ms=0.000 lock_ms=21.876 blocked_ms=32.057
+BUFFER A capacity=5 size=1 puts=2 gets=1
+BUFFER B capacity=5 size=1 puts=2 gets=1
+SUMMARY duration_s=0.023082 gets=2 puts=4 terminal_gets=2 throughput=86.646 terminal_throughput=86.646 wait_events=14 avg_wait_ms=18.611 avg_residence_ms=0.039 blocked_ms=260.550 empty_ms=85.402 full_ms=0.000 lock_ms=175.148 deadlocks=1 logical_deadlocks=0 deadlocks_per_min=2599.3943 cpu_s=0.000000 cpu_pct=0.000 invariants=OK
