@@ -122,8 +122,7 @@ def main():
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
     rows = []
-    scratch = Path(os.environ.get('HERMES_PROJECT_SCRATCH', OUT))
-    with TemporaryDirectory(prefix='deney-', dir=scratch) as tmp:
+    with TemporaryDirectory(prefix='deney-', dir=OUT) as tmp:
         log = Path(tmp) / 'current.log'
         _, clip = run('ornek', log, 20, 6)
         (OUT / 'ornek.txt').write_text(clip, encoding='utf-8')

@@ -26,8 +26,9 @@ def identity():
         raise ValueError('Grup adı ZIP dosya adı için uygun değil.')
     if number and not re.fullmatch(r'[A-Za-z0-9_-]{1,32}', number):
         raise ValueError('Öğrenci numarası teslim dizini için uygun değil.')
-    complete = bool(group and number and all(members) and len(set(m.casefold() for m in members)) == 3)
-    return group, number, members, complete
+    if not (group and number and all(members) and len(set(m.casefold() for m in members)) == 3):
+        raise ValueError('docs/grup.json eksik: grup adı, öğrenci numarası ve üç farklı üye gerekli.')
+    return group, number, members
 
 
 def figures(value, places=2):
@@ -74,7 +75,7 @@ def cell(rows, key, divisor=1, places=2):
     return ' ± '.join(figures(x, places) for x in stats(rows, key, divisor))
 
 
-def pages(group, number, members, complete, by):
+def pages(group, number, members, by):
     base = {i: by[i, 'logging'] for i in range(1, 6)}
     runs = len(base[1])
     quiet, early = by[2, 'quiet'], by[3, 'no_recovery']
@@ -90,9 +91,8 @@ def pages(group, number, members, complete, by):
     text.append('''<p class="label">SAKARYA ÜNİVERSİTESİ<br>BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</p>
       <p class="cover">Üretici–Tüketici Sistemi<br>ve Kilitlenme Tespiti</p>
       <p class="intro">2026–2027 Güz · İşletim Sistemleri · Teknik Rapor</p>''' +
-      ('<p class="card">Kapak taslağı: Grup bilgileri henüz tamamlanmadı.</p>' if not complete else '') +
-      table(['Alan', 'Bilgi'], [('Grup adı', group or '—'), ('Öğrenci numarası', number or '—'),
-                               *((f'Üye {i}', m or '—') for i, m in enumerate(members, 1))]))
+      table(['Alan', 'Bilgi'], [('Grup adı', group), ('Öğrenci numarası', number),
+                               *((f'Üye {i}', m) for i, m in enumerate(members, 1))]))
     text.append(body('1. Giriş', 'Birden fazla iş parçacığının sınırlı tamponları paylaşması hem eşzamanlılık hem de ilerleme sorunları doğurur.', '''
       <h2>Amaç</h2><p>Sınırlı FIFO kuyrukta kapasite ve öğe sırasını korumak; boş/dolu tampon beklemesini gerçek kilit çekişmesinden ayırmak; ortaya çıkan mutex çevrimini tespit edip kullanıcıya göstermek.</p>
       <h2>Model</h2><p>Üreticiler tamsayı oluşturur. Uç tüketiciler öğeyi çıkarıp işlem süresini bekler; dönüştürücüler öğeyi işleyip başka bir tampona iletir. İşçi aralıkları, kapasite ve veri yolları yapılandırma dosyasından gelir.</p>
@@ -255,11 +255,8 @@ def render(contents, extra, destination, by):
         assert all(check[i].get_drawings() for i in (2, 4, 7))
 
 
-def package(group, number, complete):
-    folder = number if complete else 'OGR_NO_EKLENECEK'
-    destination = ROOT / (f'{group}.zip' if complete else 'TESLIM_ONIZLEME.zip')
-    if complete and destination.name.casefold() == 'teslim_onizleme.zip':
-        raise ValueError('TESLIM_ONIZLEME grup adı olarak kullanılamaz.')
+def package(group, number):
+    destination = ROOT / f'{group}.zip'
     include = [ROOT/'Makefile', ROOT/'README.md', DOCS/'REPORT.pdf']
     include += list((ROOT/'src').rglob('*.c')) + list((ROOT/'src').rglob('*.h'))
     include += sorted((ROOT/'configs').glob('*.cfg'))
@@ -276,8 +273,8 @@ def package(group, number, complete):
              'her bölümde ilk ve son olay kesitleri, kritik olaylar (DEADLOCK, RECOVERY, STOP) ve tam SUMMARY satırı bulunur.\n'
              'Tam ham günlük FIFO, kapasite, sahiplik ve sayaç denetiminden geçirilmiştir (README: Ölçüm ve doğrulama).\n\n')
     terminal = (giris + '\n'.join(sections)).encode('utf-8')
-    expected = {f'{folder}/{p.relative_to(ROOT).as_posix()}': p.read_bytes() for p in include}
-    expected[f'{folder}/outputs/terminal.txt'] = terminal
+    expected = {f'{number}/{p.relative_to(ROOT).as_posix()}': p.read_bytes() for p in include}
+    expected[f'{number}/outputs/terminal.txt'] = terminal
     tmp = destination.with_suffix('.zip.tmp')
     try:
         with ZipFile(tmp, 'w', compression=ZIP_DEFLATED, compresslevel=7) as z:
@@ -294,20 +291,18 @@ def package(group, number, complete):
 
 
 def main():
-    group, number, members, complete = identity()
+    group, number, members = identity()
     by = read_runs(OUT/'ozet.csv')
     path = DOCS/'REPORT.pdf'
     temp = path.with_name('REPORT.tmp.pdf')
     try:
-        report, extra = pages(group, number, members, complete, by)
+        report, extra = pages(group, number, members, by)
         render(report, extra, temp, by)
         os.replace(temp, path)
     finally:
         temp.unlink(missing_ok=True)
-    package(group, number, complete)
+    package(group, number)
     print(f'{path} ({len(report)} sayfa)')
-    if not complete:
-        print('TASLAK: docs/grup.json dosyasına gerçek grup adı, öğrenci numarası ve üç üye adı girilmeli.')
 
 
 if __name__ == '__main__':
