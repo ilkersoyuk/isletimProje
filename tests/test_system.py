@@ -45,6 +45,23 @@ class SystemTest(unittest.TestCase):
         self.assertIn('deadlocks=0', p.stdout)
         self.assertIn('invariants=OK', p.stdout)
 
+    def test_acyclic_converter_releases_input_before_processing(self):
+        p = self.run_config('A[5]\nB[5]\nP1>B\nB>C3>A\nA>C1\nP1:10\nC1:5\nC3:20\nt:1\n')
+        self.assertEqual(p.returncode, 0, p.stderr)
+        events = re.findall(r'\] (LOCK|UNLOCK|GET|PUT) C3 ([AB])', p.stdout)
+        for i, event in enumerate(events[:-1]):
+            if event == ('GET', 'B'):
+                self.assertEqual(events[i + 1], ('UNLOCK', 'B'))
+        self.assertIn('invariants=OK', p.stdout)
+
+    def test_partial_logical_deadlock_is_reported(self):
+        cfg = 'A[1]\nB[5]\nP1>A\nP2>B\nB>C1\nP1:2\nP2:10\nC1:5\nt:3\n'
+        p = self.run_config(cfg, '--quiet')
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertRegex(p.stdout, r'LOGICAL_DEADLOCK stuck=1/3')
+        self.assertRegex(p.stdout, r'STUCK P1\s')
+        self.assertIn('logical_deadlocks=1', p.stdout)
+
     def test_real_cycle_recovers_without_losing_items(self):
         p = self.run_config(self.cycle_config)
         self.assertEqual(p.returncode, 0, p.stderr)
@@ -58,6 +75,9 @@ class SystemTest(unittest.TestCase):
         p = self.run_config(self.cycle_config, '--quiet', '--no-recovery')
         self.assertEqual(p.returncode, 6, p.stderr)
         self.assertIn('DEADLOCK', p.stdout)
+        self.assertRegex(p.stdout, r'WAITFOR C\d holds=[AB] wants=[AB] owner=C\d')
+        self.assertRegex(p.stdout, r'BLOCKED .*\(kilit [AB]\)')
+        self.assertRegex(p.stdout, r'CONTENTION [AB]=\d')
         self.assertNotIn('RECOVERY', p.stdout)
         self.assertLess(float(re.search(r'duration_s=([\d.]+)', p.stdout)[1]), 1.5)
         self.assertIn('invariants=OK', p.stdout)

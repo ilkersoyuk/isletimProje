@@ -52,6 +52,9 @@ def verify(log, seconds, workers, quiet=False, early=False):
                 deadlocks += 1
                 if deadlocks <= 4:
                     critical.append((n, line))
+            elif re.search(r'\] (WAITFOR|STUCK|BLOCKED|CONTENTION)\b', line):
+                if deadlocks + logical <= 4:
+                    critical.append((n, line))
             elif '] RECOVERY ' in line:
                 recovery += 1
                 if recovery <= 4:

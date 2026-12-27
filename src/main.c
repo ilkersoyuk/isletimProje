@@ -31,11 +31,11 @@ static bool summary(const Simulation *s) {
             ns[j] += w->blocked[j];
             counts[j] += w->waits[j];
         }
-        printf("THREAD %s gets=%" PRIu64 " puts=%" PRIu64 " empty_ms=%.3f full_ms=%.3f lock_ms=%.3f blocked_ms=%.3f\n",
+        printf("THREAD %s gets=%" PRIu64 " puts=%" PRIu64 " empty_ms=%.3f full_ms=%.3f lock_ms=%.3f blocked_ms=%.3f in_flight=%" PRIu64 "\n",
                spec->id, w->gets, w->puts, ms(w->blocked[EMPTY]), ms(w->blocked[FULL]), ms(w->blocked[LOCK]),
-               ms(w->blocked[EMPTY] + w->blocked[FULL] + w->blocked[LOCK]));
-        // Normal bitişte hiçbir işçi bekleme durumunda kalmamalı; dönüştürücünün GET ve PUT sayıları eşit olmalıdır.
-        if (w->wait != READY || (spec->in >= 0 && spec->out >= 0 && w->puts != w->gets)) {
+               ms(w->blocked[EMPTY] + w->blocked[FULL] + w->blocked[LOCK]), w->in_flight);
+        // Normal bitişte hiçbir işçi bekleme durumunda kalmamalı; dönüştürücüde GET = PUT + elde kalan öğe olmalıdır.
+        if (w->wait != READY || (spec->in >= 0 && spec->out >= 0 && w->puts + w->in_flight != w->gets)) {
             valid = false;
         }
     }

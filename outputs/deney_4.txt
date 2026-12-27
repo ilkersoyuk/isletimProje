@@ -1,401 +1,401 @@
 [     0.000 ms] START seconds=60 workers=14 quiet=0 recovery=1
-[     0.153 ms] LOCK C6 A
-[     0.156 ms] wait_empty C6 A
-[     0.157 ms] UNLOCK C6 A
-[     0.176 ms] LOCK C1 A
-[     0.176 ms] wait_empty C1 A
-[     0.177 ms] UNLOCK C1 A
-[     0.209 ms] LOCK C2 A
-[     0.213 ms] wait_empty C2 A
-[     0.214 ms] UNLOCK C2 A
-[     0.309 ms] LOCK C3 A
-[     0.311 ms] wait_empty C3 A
-[     0.312 ms] UNLOCK C3 A
-[     0.425 ms] LOCK C4 A
-[     0.427 ms] wait_empty C4 A
-[     0.428 ms] UNLOCK C4 A
-[     0.507 ms] LOCK C5 A
-[     0.508 ms] wait_empty C5 A
-[     0.508 ms] UNLOCK C5 A
-[     0.646 ms] LOCK C7 A
-[     0.651 ms] wait_empty C7 A
-[     0.653 ms] UNLOCK C7 A
-[     0.736 ms] LOCK C9 A
-[     0.736 ms] wait_empty C9 A
-[     0.737 ms] UNLOCK C9 A
-[     0.772 ms] LOCK C10 A
-[     0.774 ms] wait_empty C10 A
-[     0.775 ms] UNLOCK C10 A
-[     0.831 ms] LOCK C8 A
-[     0.832 ms] wait_empty C8 A
-[     0.832 ms] UNLOCK C8 A
-[    51.743 ms] LOCK P2 A
-[    51.773 ms] PUT P2 A value=1 size=1
-[    51.775 ms] wait_lock P1 A
-[    51.781 ms] UNLOCK P2 A
-[    51.785 ms] LOCK C6 A
-[    51.787 ms] GET C6 A value=1 size=0
-[    51.788 ms] UNLOCK C6 A
-[    51.797 ms] LOCK P1 A
-[    51.798 ms] PUT P1 A value=2 size=1
-[    51.800 ms] UNLOCK P1 A
-[    51.804 ms] LOCK C1 A
-[    51.805 ms] GET C1 A value=2 size=0
-[    51.806 ms] UNLOCK C1 A
-[    51.824 ms] LOCK P3 A
-[    51.826 ms] PUT P3 A value=3 size=1
-[    51.828 ms] wait_lock P4 A
-[    51.831 ms] UNLOCK P3 A
-[    51.834 ms] LOCK C2 A
-[    51.837 ms] GET C2 A value=3 size=0
-[    51.838 ms] UNLOCK C2 A
-[    51.841 ms] LOCK P4 A
-[    51.842 ms] PUT P4 A value=4 size=1
-[    51.843 ms] UNLOCK P4 A
-[    51.847 ms] LOCK C3 A
-[    51.848 ms] GET C3 A value=4 size=0
-[    51.848 ms] UNLOCK C3 A
-[    62.690 ms] LOCK C6 A
-[    62.696 ms] wait_empty C6 A
-[    62.697 ms] UNLOCK C6 A
-[    62.702 ms] LOCK C3 A
-[    62.706 ms] wait_lock C1 A
-[    62.712 ms] wait_empty C3 A
-[    62.713 ms] UNLOCK C3 A
-[    62.714 ms] wait_lock C2 A
-[    62.716 ms] LOCK C2 A
-[    62.717 ms] wait_empty C2 A
-[    62.717 ms] UNLOCK C2 A
-[    62.721 ms] LOCK C1 A
-[    62.728 ms] wait_empty C1 A
-[    62.730 ms] UNLOCK C1 A
-[   103.231 ms] wait_lock P4 A
-[   103.240 ms] wait_lock P2 A
-[   103.247 ms] wait_lock P1 A
-[   103.250 ms] LOCK P3 A
-[   103.252 ms] PUT P3 A value=5 size=1
-[   103.255 ms] UNLOCK P3 A
-[   103.259 ms] LOCK P4 A
-[   103.261 ms] PUT P4 A value=6 size=2
-[   103.263 ms] UNLOCK P4 A
-[   103.266 ms] LOCK C5 A
-[   103.268 ms] GET C5 A value=5 size=1
-[   103.269 ms] UNLOCK C5 A
-[   103.272 ms] LOCK P1 A
-[   103.273 ms] PUT P1 A value=7 size=2
-[   103.275 ms] UNLOCK P1 A
-[   103.278 ms] LOCK C7 A
-[   103.278 ms] GET C7 A value=6 size=1
-[   103.279 ms] UNLOCK C7 A
-[   103.282 ms] LOCK P2 A
-[   103.285 ms] PUT P2 A value=8 size=2
-[   103.287 ms] UNLOCK P2 A
-[   103.290 ms] LOCK C9 A
-[   103.291 ms] GET C9 A value=7 size=1
-[   103.292 ms] UNLOCK C9 A
-[   103.298 ms] LOCK C4 A
-[   103.299 ms] GET C4 A value=8 size=0
-[   103.300 ms] UNLOCK C4 A
-[   114.194 ms] LOCK C4 A
-[   114.200 ms] wait_empty C4 A
-[   114.201 ms] UNLOCK C4 A
-[   114.207 ms] LOCK C9 A
-[   114.210 ms] wait_empty C9 A
-[   114.211 ms] UNLOCK C9 A
-[   114.217 ms] LOCK C7 A
-[   114.252 ms] wait_empty C7 A
-[   114.253 ms] UNLOCK C7 A
-[   114.323 ms] LOCK C5 A
-[   114.330 ms] wait_empty C5 A
-[   114.333 ms] UNLOCK C5 A
-[   154.983 ms] LOCK P2 A
-[   154.988 ms] PUT P2 A value=9 size=1
-[   154.992 ms] UNLOCK P2 A
-[   155.030 ms] LOCK P3 A
-[   155.042 ms] PUT P3 A value=10 size=2
-[   155.049 ms] UNLOCK P3 A
-[   155.054 ms] LOCK C8 A
-[   155.056 ms] GET C8 A value=9 size=1
-[   155.057 ms] UNLOCK C8 A
-[   155.059 ms] wait_lock P1 A
-[   155.063 ms] LOCK C10 A
-[   155.069 ms] GET C10 A value=10 size=0
-[   155.073 ms] UNLOCK C10 A
-[   155.075 ms] wait_lock P4 A
-[   155.077 ms] LOCK P4 A
-[   155.078 ms] PUT P4 A value=11 size=1
-[   155.080 ms] UNLOCK P4 A
-[   155.084 ms] LOCK C6 A
-[   155.085 ms] GET C6 A value=11 size=0
-[   155.086 ms] UNLOCK C6 A
-[   155.139 ms] LOCK P1 A
-[   155.145 ms] PUT P1 A value=12 size=1
-[   155.169 ms] UNLOCK P1 A
-[   155.173 ms] LOCK C3 A
-[   155.174 ms] GET C3 A value=12 size=0
-[   155.175 ms] UNLOCK C3 A
-[   166.055 ms] wait_lock C8 A
-[   166.064 ms] LOCK C3 A
-[   166.068 ms] wait_empty C3 A
-[   166.068 ms] UNLOCK C3 A
-[   166.070 ms] wait_lock C6 A
-[   166.072 ms] LOCK C8 A
-[   166.073 ms] wait_empty C8 A
-[   166.074 ms] UNLOCK C8 A
-[   166.076 ms] wait_lock C10 A
-[   166.077 ms] LOCK C10 A
-[   166.078 ms] wait_empty C10 A
-[   166.078 ms] UNLOCK C10 A
-[   166.082 ms] LOCK C6 A
-[   166.084 ms] wait_empty C6 A
-[   166.085 ms] UNLOCK C6 A
-[   205.922 ms] LOCK P4 A
-[   205.927 ms] PUT P4 A value=13 size=1
-[   205.929 ms] wait_lock P3 A
-[   205.997 ms] UNLOCK P4 A
-[   206.006 ms] LOCK P3 A
-[   206.007 ms] PUT P3 A value=14 size=2
-[   206.008 ms] UNLOCK P3 A
-[   206.011 ms] LOCK C1 A
-[   206.013 ms] GET C1 A value=13 size=1
-[   206.013 ms] UNLOCK C1 A
-[   206.016 ms] LOCK C2 A
-[   206.018 ms] GET C2 A value=14 size=0
-[   206.018 ms] UNLOCK C2 A
-[   207.072 ms] LOCK P1 A
-[   207.073 ms] PUT P1 A value=15 size=1
-[   207.075 ms] UNLOCK P1 A
-[   207.076 ms] wait_lock P2 A
-[   207.079 ms] LOCK P2 A
-[   207.080 ms] PUT P2 A value=16 size=2
-[   207.082 ms] UNLOCK P2 A
-[   207.087 ms] LOCK C9 A
-[   207.088 ms] GET C9 A value=15 size=1
-[   207.088 ms] UNLOCK C9 A
-[   207.091 ms] LOCK C4 A
-[   207.092 ms] GET C4 A value=16 size=0
-[   207.093 ms] UNLOCK C4 A
-[   216.898 ms] LOCK C1 A
-[   216.905 ms] wait_empty C1 A
-[   216.906 ms] UNLOCK C1 A
-[   216.909 ms] wait_lock C2 A
-[   216.914 ms] LOCK C2 A
-[   216.914 ms] wait_empty C2 A
-[   216.915 ms] UNLOCK C2 A
-[   217.879 ms] LOCK C4 A
-[   217.881 ms] wait_empty C4 A
-[   217.882 ms] UNLOCK C4 A
-[   217.894 ms] LOCK C9 A
-[   217.903 ms] wait_empty C9 A
-[   217.908 ms] UNLOCK C9 A
-[   257.357 ms] wait_lock P4 A
-[   257.364 ms] LOCK P3 A
-[   257.368 ms] PUT P3 A value=17 size=1
-[   257.371 ms] UNLOCK P3 A
-[   257.374 ms] LOCK C7 A
-[   257.376 ms] GET C7 A value=17 size=0
-[   257.377 ms] UNLOCK C7 A
-[   257.440 ms] LOCK P4 A
-[   257.447 ms] PUT P4 A value=18 size=1
-[   257.455 ms] UNLOCK P4 A
-... 42398 ara satır çıkarıldı ...
-[ 59765.198 ms] UNLOCK C2 A
-[ 59767.179 ms] LOCK C7 A
-[ 59767.199 ms] wait_empty C7 A
-[ 59767.200 ms] UNLOCK C7 A
-[ 59769.154 ms] LOCK C4 A
-[ 59769.156 ms] wait_empty C4 A
-[ 59769.157 ms] UNLOCK C4 A
-[ 59770.174 ms] LOCK P1 A
-[ 59770.176 ms] PUT P1 A value=4648 size=1
-[ 59770.201 ms] UNLOCK P1 A
-[ 59770.208 ms] LOCK C8 A
-[ 59770.209 ms] GET C8 A value=4648 size=0
-[ 59770.210 ms] UNLOCK C8 A
-[ 59776.134 ms] LOCK C2 A
-[ 59776.139 ms] wait_empty C2 A
-[ 59776.139 ms] UNLOCK C2 A
-[ 59781.139 ms] LOCK C8 A
-[ 59781.144 ms] wait_empty C8 A
-[ 59781.145 ms] UNLOCK C8 A
-[ 59808.043 ms] LOCK P3 A
-[ 59808.066 ms] PUT P3 A value=4649 size=1
-[ 59808.071 ms] UNLOCK P3 A
-[ 59808.111 ms] LOCK C3 A
-[ 59808.114 ms] GET C3 A value=4649 size=0
-[ 59808.116 ms] UNLOCK C3 A
-[ 59810.058 ms] LOCK P2 A
-[ 59810.073 ms] PUT P2 A value=4650 size=1
-[ 59810.077 ms] UNLOCK P2 A
-[ 59810.081 ms] LOCK C5 A
-[ 59810.083 ms] GET C5 A value=4650 size=0
-[ 59810.084 ms] UNLOCK C5 A
-[ 59817.018 ms] LOCK P4 A
-[ 59817.025 ms] PUT P4 A value=4651 size=1
-[ 59817.044 ms] UNLOCK P4 A
-[ 59817.055 ms] LOCK C9 A
-[ 59817.056 ms] GET C9 A value=4651 size=0
-[ 59817.057 ms] UNLOCK C9 A
-[ 59818.932 ms] LOCK C3 A
-[ 59818.935 ms] wait_empty C3 A
-[ 59818.936 ms] UNLOCK C3 A
-[ 59820.928 ms] LOCK C5 A
-[ 59820.931 ms] wait_empty C5 A
-[ 59820.932 ms] UNLOCK C5 A
-[ 59821.921 ms] LOCK P1 A
-[ 59821.923 ms] PUT P1 A value=4652 size=1
-[ 59821.925 ms] UNLOCK P1 A
-[ 59821.967 ms] LOCK C1 A
-[ 59821.970 ms] GET C1 A value=4652 size=0
-[ 59821.971 ms] UNLOCK C1 A
-[ 59827.903 ms] LOCK C9 A
-[ 59827.909 ms] wait_empty C9 A
-[ 59827.910 ms] UNLOCK C9 A
-[ 59832.995 ms] LOCK C1 A
-[ 59833.002 ms] wait_empty C1 A
-[ 59833.003 ms] UNLOCK C1 A
-[ 59859.096 ms] LOCK P3 A
-[ 59859.101 ms] PUT P3 A value=4653 size=1
-[ 59859.105 ms] UNLOCK P3 A
-[ 59859.109 ms] LOCK C6 A
-[ 59859.112 ms] GET C6 A value=4653 size=0
-[ 59859.114 ms] UNLOCK C6 A
-[ 59861.088 ms] LOCK P2 A
-[ 59861.092 ms] PUT P2 A value=4654 size=1
-[ 59861.094 ms] UNLOCK P2 A
-[ 59861.098 ms] LOCK C10 A
-[ 59861.101 ms] GET C10 A value=4654 size=0
-[ 59861.102 ms] UNLOCK C10 A
-[ 59868.163 ms] LOCK P4 A
-[ 59868.186 ms] PUT P4 A value=4655 size=1
-[ 59868.198 ms] UNLOCK P4 A
-[ 59868.203 ms] LOCK C7 A
-[ 59868.206 ms] GET C7 A value=4655 size=0
-[ 59868.207 ms] UNLOCK C7 A
-[ 59870.079 ms] LOCK C6 A
-[ 59870.082 ms] wait_empty C6 A
-[ 59870.083 ms] UNLOCK C6 A
-[ 59872.050 ms] LOCK C10 A
-[ 59872.053 ms] wait_empty C10 A
-[ 59872.054 ms] UNLOCK C10 A
-[ 59873.047 ms] LOCK P1 A
-[ 59873.048 ms] PUT P1 A value=4656 size=1
-[ 59873.050 ms] UNLOCK P1 A
-[ 59873.174 ms] LOCK C4 A
-[ 59873.178 ms] GET C4 A value=4656 size=0
-[ 59873.179 ms] UNLOCK C4 A
-[ 59879.026 ms] LOCK C7 A
-[ 59879.030 ms] wait_empty C7 A
-[ 59879.031 ms] UNLOCK C7 A
-[ 59884.010 ms] LOCK C4 A
-[ 59884.015 ms] wait_empty C4 A
-[ 59884.016 ms] UNLOCK C4 A
-[ 59909.928 ms] LOCK P3 A
-[ 59909.934 ms] PUT P3 A value=4657 size=1
-[ 59909.938 ms] UNLOCK P3 A
-[ 59909.943 ms] LOCK C2 A
-[ 59909.947 ms] GET C2 A value=4657 size=0
-[ 59909.949 ms] UNLOCK C2 A
-[ 59911.923 ms] LOCK P2 A
-[ 59911.926 ms] PUT P2 A value=4658 size=1
-[ 59911.928 ms] UNLOCK P2 A
-[ 59911.933 ms] LOCK C8 A
-[ 59911.936 ms] GET C8 A value=4658 size=0
-[ 59911.937 ms] UNLOCK C8 A
-[ 59919.423 ms] LOCK P4 A
-[ 59919.430 ms] PUT P4 A value=4659 size=1
-[ 59919.434 ms] UNLOCK P4 A
-[ 59919.440 ms] LOCK C3 A
-[ 59919.444 ms] GET C3 A value=4659 size=0
-[ 59919.445 ms] UNLOCK C3 A
-[ 59920.420 ms] LOCK C2 A
-[ 59920.422 ms] wait_empty C2 A
-[ 59920.423 ms] UNLOCK C2 A
-[ 59922.416 ms] LOCK C8 A
-[ 59922.422 ms] wait_empty C8 A
-[ 59922.423 ms] UNLOCK C8 A
-[ 59924.424 ms] LOCK P1 A
-[ 59924.442 ms] PUT P1 A value=4660 size=1
-[ 59924.448 ms] UNLOCK P1 A
-[ 59924.452 ms] LOCK C5 A
-[ 59924.454 ms] GET C5 A value=4660 size=0
-[ 59924.455 ms] UNLOCK C5 A
-[ 59930.404 ms] LOCK C3 A
-[ 59930.426 ms] wait_empty C3 A
-[ 59930.427 ms] UNLOCK C3 A
-[ 59935.377 ms] LOCK C5 A
-[ 59935.382 ms] wait_empty C5 A
-[ 59935.383 ms] UNLOCK C5 A
-[ 59960.877 ms] LOCK P3 A
-[ 59960.884 ms] PUT P3 A value=4661 size=1
-[ 59960.889 ms] UNLOCK P3 A
-[ 59960.895 ms] LOCK C9 A
-[ 59960.901 ms] GET C9 A value=4661 size=0
-[ 59960.902 ms] UNLOCK C9 A
-[ 59962.785 ms] LOCK P2 A
-[ 59962.788 ms] PUT P2 A value=4662 size=1
-[ 59962.791 ms] UNLOCK P2 A
-[ 59962.796 ms] LOCK C1 A
-[ 59962.817 ms] GET C1 A value=4662 size=0
-[ 59962.818 ms] UNLOCK C1 A
-[ 59970.793 ms] LOCK P4 A
-[ 59970.801 ms] PUT P4 A value=4663 size=1
-[ 59970.804 ms] UNLOCK P4 A
-[ 59970.808 ms] LOCK C6 A
-[ 59970.811 ms] GET C6 A value=4663 size=0
-[ 59970.812 ms] UNLOCK C6 A
-[ 59971.755 ms] LOCK C9 A
-[ 59971.757 ms] wait_empty C9 A
-[ 59971.758 ms] UNLOCK C9 A
-[ 59973.746 ms] LOCK C1 A
-[ 59973.749 ms] wait_empty C1 A
-[ 59973.750 ms] UNLOCK C1 A
-[ 59975.749 ms] LOCK P1 A
-[ 59975.753 ms] PUT P1 A value=4664 size=1
-[ 59975.756 ms] UNLOCK P1 A
-[ 59975.760 ms] LOCK C10 A
-[ 59975.762 ms] GET C10 A value=4664 size=0
-[ 59975.763 ms] UNLOCK C10 A
-[ 59981.273 ms] LOCK C6 A
-[ 59981.276 ms] wait_empty C6 A
-[ 59981.277 ms] UNLOCK C6 A
-[ 59986.257 ms] LOCK C10 A
-[ 59986.261 ms] wait_empty C10 A
-[ 59986.262 ms] UNLOCK C10 A
-[ 60000.210 ms] STOP
-[ 60000.243 ms] LOCK C7 A
-[ 60000.246 ms] UNLOCK C7 A
-[ 60000.250 ms] LOCK C8 A
-[ 60000.252 ms] UNLOCK C8 A
-[ 60000.268 ms] LOCK C1 A
-[ 60000.272 ms] UNLOCK C1 A
-[ 60000.273 ms] LOCK C2 A
-[ 60000.276 ms] UNLOCK C2 A
-[ 60000.360 ms] LOCK C4 A
-[ 60000.361 ms] UNLOCK C4 A
-[ 60000.365 ms] LOCK C10 A
-[ 60000.372 ms] UNLOCK C10 A
-[ 60000.382 ms] LOCK C3 A
-[ 60000.383 ms] UNLOCK C3 A
-[ 60000.428 ms] LOCK C5 A
-[ 60000.432 ms] UNLOCK C5 A
-[ 60000.437 ms] LOCK C9 A
-[ 60000.439 ms] UNLOCK C9 A
-[ 60000.442 ms] LOCK C6 A
-[ 60000.443 ms] UNLOCK C6 A
-THREAD P1 gets=0 puts=1166 empty_ms=0.000 full_ms=0.000 lock_ms=5.614 blocked_ms=5.614
-THREAD P2 gets=0 puts=1166 empty_ms=0.000 full_ms=0.000 lock_ms=5.318 blocked_ms=5.318
-THREAD P3 gets=0 puts=1166 empty_ms=0.000 full_ms=0.000 lock_ms=1.653 blocked_ms=1.653
-THREAD P4 gets=0 puts=1166 empty_ms=0.000 full_ms=0.000 lock_ms=4.162 blocked_ms=4.162
-THREAD C1 gets=466 puts=0 empty_ms=54959.853 full_ms=0.000 lock_ms=0.939 blocked_ms=54960.791
-THREAD C2 gets=466 puts=0 empty_ms=54963.055 full_ms=0.000 lock_ms=0.593 blocked_ms=54963.648
-THREAD C3 gets=464 puts=0 empty_ms=54985.499 full_ms=0.000 lock_ms=0.801 blocked_ms=54986.300
-THREAD C4 gets=465 puts=0 empty_ms=54978.491 full_ms=0.000 lock_ms=0.891 blocked_ms=54979.382
-THREAD C5 gets=468 puts=0 empty_ms=54943.716 full_ms=0.000 lock_ms=0.815 blocked_ms=54944.531
-THREAD C6 gets=468 puts=0 empty_ms=54944.662 full_ms=0.000 lock_ms=0.840 blocked_ms=54945.502
-THREAD C7 gets=468 puts=0 empty_ms=54938.349 full_ms=0.000 lock_ms=1.104 blocked_ms=54939.453
-THREAD C8 gets=465 puts=0 empty_ms=54975.187 full_ms=0.000 lock_ms=1.030 blocked_ms=54976.217
-THREAD C9 gets=468 puts=0 empty_ms=54946.221 full_ms=0.000 lock_ms=0.929 blocked_ms=54947.150
-THREAD C10 gets=466 puts=0 empty_ms=54963.542 full_ms=0.000 lock_ms=1.322 blocked_ms=54964.863
-BUFFER A capacity=5 size=0 puts=4664 gets=4664
-SUMMARY duration_s=60.000206 gets=4664 puts=4664 terminal_gets=4664 throughput=77.733 terminal_throughput=77.733 wait_events=5428 avg_wait_ms=101.257 avg_residence_ms=0.035 blocked_ms=549624.585 empty_ms=549598.574 full_ms=0.000 lock_ms=26.010 deadlocks=0 logical_deadlocks=0 deadlocks_per_min=0.0000 cpu_s=0.000000 cpu_pct=0.000 invariants=OK
+[     0.766 ms] LOCK C1 A
+[     0.768 ms] wait_empty C1 A
+[     0.769 ms] UNLOCK C1 A
+[     1.207 ms] LOCK C4 A
+[     1.209 ms] wait_empty C4 A
+[     1.210 ms] UNLOCK C4 A
+[     1.461 ms] LOCK C2 A
+[     1.466 ms] wait_empty C2 A
+[     1.467 ms] UNLOCK C2 A
+[     1.799 ms] LOCK C3 A
+[     1.801 ms] wait_empty C3 A
+[     1.802 ms] UNLOCK C3 A
+[     2.063 ms] LOCK C7 A
+[     2.065 ms] wait_empty C7 A
+[     2.065 ms] UNLOCK C7 A
+[     2.270 ms] LOCK C6 A
+[     2.272 ms] wait_empty C6 A
+[     2.272 ms] UNLOCK C6 A
+[     2.411 ms] LOCK C5 A
+[     2.412 ms] wait_empty C5 A
+[     2.413 ms] UNLOCK C5 A
+[     2.593 ms] LOCK C8 A
+[     2.595 ms] wait_empty C8 A
+[     2.596 ms] UNLOCK C8 A
+[     2.615 ms] LOCK C9 A
+[     2.616 ms] wait_empty C9 A
+[     2.617 ms] UNLOCK C9 A
+[     2.654 ms] LOCK C10 A
+[     2.655 ms] wait_empty C10 A
+[     2.656 ms] UNLOCK C10 A
+[    51.674 ms] LOCK P4 A
+[    51.682 ms] PUT P4 A value=1 size=1
+[    51.688 ms] UNLOCK P4 A
+[    51.757 ms] LOCK C1 A
+[    51.764 ms] GET C1 A value=1 size=0
+[    51.767 ms] UNLOCK C1 A
+[    51.769 ms] wait_lock P1 A
+[    51.790 ms] LOCK P3 A
+[    51.801 ms] PUT P3 A value=2 size=1
+[    51.829 ms] UNLOCK P3 A
+[    51.848 ms] LOCK P1 A
+[    51.851 ms] PUT P1 A value=3 size=2
+[    51.861 ms] UNLOCK P1 A
+[    51.939 ms] LOCK C4 A
+[    51.946 ms] GET C4 A value=2 size=1
+[    51.948 ms] UNLOCK C4 A
+[    51.973 ms] LOCK C2 A
+[    51.980 ms] GET C2 A value=3 size=0
+[    51.982 ms] UNLOCK C2 A
+[    53.814 ms] LOCK P2 A
+[    53.821 ms] PUT P2 A value=4 size=1
+[    53.829 ms] UNLOCK P2 A
+[    53.933 ms] LOCK C3 A
+[    53.940 ms] GET C3 A value=4 size=0
+[    53.942 ms] UNLOCK C3 A
+[    62.696 ms] LOCK C1 A
+[    62.702 ms] wait_empty C1 A
+[    62.704 ms] UNLOCK C1 A
+[    62.760 ms] LOCK C4 A
+[    62.775 ms] wait_empty C4 A
+[    62.777 ms] UNLOCK C4 A
+[    62.786 ms] wait_lock C2 A
+[    62.795 ms] LOCK C2 A
+[    62.797 ms] wait_empty C2 A
+[    62.799 ms] UNLOCK C2 A
+[    64.634 ms] LOCK C3 A
+[    64.640 ms] wait_empty C3 A
+[    64.641 ms] UNLOCK C3 A
+[   102.849 ms] LOCK P3 A
+[   102.867 ms] PUT P3 A value=5 size=1
+[   102.875 ms] UNLOCK P3 A
+[   102.884 ms] wait_lock P4 A
+[   102.895 ms] LOCK P4 A
+[   102.897 ms] PUT P4 A value=6 size=2
+[   102.905 ms] UNLOCK P4 A
+[   102.933 ms] LOCK C7 A
+[   102.940 ms] GET C7 A value=5 size=1
+[   102.943 ms] UNLOCK C7 A
+[   103.044 ms] LOCK C6 A
+[   103.056 ms] GET C6 A value=6 size=0
+[   103.059 ms] UNLOCK C6 A
+[   103.854 ms] LOCK P1 A
+[   103.867 ms] PUT P1 A value=7 size=1
+[   103.878 ms] UNLOCK P1 A
+[   103.993 ms] LOCK C5 A
+[   104.003 ms] GET C5 A value=7 size=0
+[   104.006 ms] UNLOCK C5 A
+[   104.837 ms] LOCK P2 A
+[   104.849 ms] PUT P2 A value=8 size=1
+[   104.862 ms] UNLOCK P2 A
+[   104.983 ms] LOCK C8 A
+[   104.994 ms] GET C8 A value=8 size=0
+[   104.998 ms] UNLOCK C8 A
+[   113.849 ms] LOCK C6 A
+[   113.882 ms] wait_empty C6 A
+[   113.885 ms] UNLOCK C6 A
+[   113.896 ms] wait_lock C7 A
+[   113.921 ms] LOCK C7 A
+[   113.924 ms] wait_empty C7 A
+[   113.927 ms] UNLOCK C7 A
+[   114.785 ms] LOCK C5 A
+[   114.798 ms] wait_empty C5 A
+[   114.801 ms] UNLOCK C5 A
+[   115.857 ms] LOCK C8 A
+[   115.874 ms] wait_empty C8 A
+[   115.878 ms] UNLOCK C8 A
+[   154.863 ms] LOCK P3 A
+[   154.885 ms] PUT P3 A value=9 size=1
+[   154.894 ms] UNLOCK P3 A
+[   154.900 ms] wait_lock P4 A
+[   154.912 ms] LOCK P4 A
+[   154.915 ms] PUT P4 A value=10 size=2
+[   154.922 ms] UNLOCK P4 A
+[   154.985 ms] LOCK C10 A
+[   154.992 ms] GET C10 A value=9 size=1
+[   154.996 ms] UNLOCK C10 A
+[   155.019 ms] LOCK C9 A
+[   155.031 ms] GET C9 A value=10 size=0
+[   155.035 ms] UNLOCK C9 A
+[   155.839 ms] LOCK P1 A
+[   155.849 ms] PUT P1 A value=11 size=1
+[   155.862 ms] UNLOCK P1 A
+[   155.925 ms] LOCK C1 A
+[   155.932 ms] GET C1 A value=11 size=0
+[   155.935 ms] UNLOCK C1 A
+[   156.735 ms] LOCK P2 A
+[   156.743 ms] PUT P2 A value=12 size=1
+[   156.807 ms] UNLOCK P2 A
+[   156.833 ms] LOCK C4 A
+[   156.842 ms] GET C4 A value=12 size=0
+[   156.846 ms] UNLOCK C4 A
+[   165.849 ms] LOCK C9 A
+[   165.874 ms] wait_lock C10 A
+[   165.888 ms] wait_empty C9 A
+[   165.893 ms] UNLOCK C9 A
+[   165.911 ms] LOCK C10 A
+[   165.915 ms] wait_empty C10 A
+[   165.918 ms] UNLOCK C10 A
+[   166.840 ms] LOCK C1 A
+[   166.853 ms] wait_empty C1 A
+[   166.856 ms] UNLOCK C1 A
+[   167.896 ms] LOCK C4 A
+[   167.908 ms] wait_empty C4 A
+[   167.912 ms] UNLOCK C4 A
+[   206.068 ms] LOCK P3 A
+[   206.101 ms] PUT P3 A value=13 size=1
+[   206.113 ms] UNLOCK P3 A
+[   206.124 ms] wait_lock P4 A
+[   206.142 ms] LOCK P4 A
+[   206.146 ms] PUT P4 A value=14 size=2
+[   206.157 ms] UNLOCK P4 A
+[   206.171 ms] LOCK C2 A
+[   206.181 ms] GET C2 A value=13 size=1
+[   206.186 ms] UNLOCK C2 A
+[   206.310 ms] LOCK C3 A
+[   206.331 ms] GET C3 A value=14 size=0
+[   206.336 ms] UNLOCK C3 A
+[   207.137 ms] LOCK P1 A
+[   207.150 ms] PUT P1 A value=15 size=1
+[   207.162 ms] UNLOCK P1 A
+[   207.297 ms] LOCK C6 A
+[   207.313 ms] GET C6 A value=15 size=0
+[   207.317 ms] UNLOCK C6 A
+[   208.080 ms] LOCK P2 A
+[   208.095 ms] PUT P2 A value=16 size=1
+[   208.115 ms] UNLOCK P2 A
+[   208.171 ms] LOCK C7 A
+[   208.181 ms] GET C7 A value=16 size=0
+[   208.186 ms] UNLOCK C7 A
+[   217.091 ms] wait_lock C2 A
+[   217.130 ms] LOCK C3 A
+[   217.145 ms] wait_empty C3 A
+[   217.148 ms] UNLOCK C3 A
+[   217.254 ms] LOCK C2 A
+[   217.262 ms] wait_empty C2 A
+[   217.265 ms] UNLOCK C2 A
+[   218.071 ms] LOCK C6 A
+[   218.082 ms] wait_empty C6 A
+[   218.085 ms] UNLOCK C6 A
+[   218.962 ms] LOCK C7 A
+[   219.014 ms] wait_empty C7 A
+[   219.021 ms] UNLOCK C7 A
+[   257.931 ms] LOCK P3 A
+[   257.941 ms] PUT P3 A value=17 size=1
+[   257.946 ms] UNLOCK P3 A
+[   257.954 ms] wait_lock P4 A
+[   257.962 ms] LOCK P4 A
+[   257.964 ms] PUT P4 A value=18 size=2
+[   257.969 ms] UNLOCK P4 A
+[   258.071 ms] LOCK C5 A
+[   258.078 ms] GET C5 A value=17 size=1
+[   258.080 ms] UNLOCK C5 A
+[   258.118 ms] LOCK C8 A
+[   258.123 ms] GET C8 A value=18 size=0
+[   258.125 ms] UNLOCK C8 A
+[   258.929 ms] LOCK P1 A
+[   258.934 ms] PUT P1 A value=19 size=1
+[   258.940 ms] UNLOCK P1 A
+[   259.061 ms] LOCK C9 A
+... 42107 ara satır çıkarıldı ...
+[ 59757.381 ms] LOCK P3 A
+[ 59757.390 ms] PUT P3 A value=4625 size=1
+[ 59757.400 ms] UNLOCK P3 A
+[ 59757.454 ms] LOCK C5 A
+[ 59757.462 ms] GET C5 A value=4625 size=0
+[ 59757.466 ms] UNLOCK C5 A
+[ 59768.237 ms] LOCK C5 A
+[ 59768.246 ms] wait_empty C5 A
+[ 59768.249 ms] UNLOCK C5 A
+[ 59783.234 ms] LOCK P4 A
+[ 59783.242 ms] PUT P4 A value=4626 size=1
+[ 59783.252 ms] UNLOCK P4 A
+[ 59783.307 ms] LOCK C7 A
+[ 59783.312 ms] GET C7 A value=4626 size=0
+[ 59783.315 ms] UNLOCK C7 A
+[ 59790.268 ms] LOCK P2 A
+[ 59790.283 ms] PUT P2 A value=4627 size=1
+[ 59790.298 ms] UNLOCK P2 A
+[ 59790.324 ms] LOCK C9 A
+[ 59790.331 ms] GET C9 A value=4627 size=0
+[ 59790.334 ms] UNLOCK C9 A
+[ 59792.264 ms] LOCK P1 A
+[ 59792.275 ms] PUT P1 A value=4628 size=1
+[ 59792.283 ms] UNLOCK P1 A
+[ 59792.400 ms] LOCK C8 A
+[ 59792.410 ms] GET C8 A value=4628 size=0
+[ 59792.413 ms] UNLOCK C8 A
+[ 59794.244 ms] LOCK C7 A
+[ 59794.254 ms] wait_empty C7 A
+[ 59794.256 ms] UNLOCK C7 A
+[ 59801.193 ms] LOCK C9 A
+[ 59801.202 ms] wait_empty C9 A
+[ 59801.204 ms] UNLOCK C9 A
+[ 59803.232 ms] LOCK C8 A
+[ 59803.243 ms] wait_empty C8 A
+[ 59803.245 ms] UNLOCK C8 A
+[ 59809.323 ms] LOCK P3 A
+[ 59809.333 ms] PUT P3 A value=4629 size=1
+[ 59809.342 ms] UNLOCK P3 A
+[ 59809.396 ms] LOCK C6 A
+[ 59809.407 ms] GET C6 A value=4629 size=0
+[ 59809.411 ms] UNLOCK C6 A
+[ 59820.340 ms] LOCK C6 A
+[ 59820.350 ms] wait_empty C6 A
+[ 59820.353 ms] UNLOCK C6 A
+[ 59835.238 ms] LOCK P4 A
+[ 59835.248 ms] PUT P4 A value=4630 size=1
+[ 59835.257 ms] UNLOCK P4 A
+[ 59835.373 ms] LOCK C1 A
+[ 59835.381 ms] GET C1 A value=4630 size=0
+[ 59835.384 ms] UNLOCK C1 A
+[ 59842.257 ms] LOCK P2 A
+[ 59842.265 ms] PUT P2 A value=4631 size=1
+[ 59842.275 ms] UNLOCK P2 A
+[ 59842.327 ms] LOCK C2 A
+[ 59842.333 ms] GET C2 A value=4631 size=0
+[ 59842.336 ms] UNLOCK C2 A
+[ 59844.272 ms] LOCK P1 A
+[ 59844.283 ms] PUT P1 A value=4632 size=1
+[ 59844.292 ms] UNLOCK P1 A
+[ 59844.363 ms] LOCK C4 A
+[ 59844.373 ms] GET C4 A value=4632 size=0
+[ 59844.376 ms] UNLOCK C4 A
+[ 59846.268 ms] LOCK C1 A
+[ 59846.288 ms] wait_empty C1 A
+[ 59846.291 ms] UNLOCK C1 A
+[ 59853.210 ms] LOCK C2 A
+[ 59853.218 ms] wait_empty C2 A
+[ 59853.221 ms] UNLOCK C2 A
+[ 59855.237 ms] LOCK C4 A
+[ 59855.247 ms] wait_empty C4 A
+[ 59855.249 ms] UNLOCK C4 A
+[ 59861.222 ms] LOCK P3 A
+[ 59861.230 ms] PUT P3 A value=4633 size=1
+[ 59861.240 ms] UNLOCK P3 A
+[ 59861.287 ms] LOCK C3 A
+[ 59861.292 ms] GET C3 A value=4633 size=0
+[ 59861.295 ms] UNLOCK C3 A
+[ 59872.288 ms] LOCK C3 A
+[ 59872.296 ms] wait_empty C3 A
+[ 59872.298 ms] UNLOCK C3 A
+[ 59886.226 ms] LOCK P4 A
+[ 59886.234 ms] PUT P4 A value=4634 size=1
+[ 59886.244 ms] UNLOCK P4 A
+[ 59886.298 ms] LOCK C10 A
+[ 59886.306 ms] GET C10 A value=4634 size=0
+[ 59886.309 ms] UNLOCK C10 A
+[ 59894.212 ms] LOCK P2 A
+[ 59894.220 ms] PUT P2 A value=4635 size=1
+[ 59894.229 ms] UNLOCK P2 A
+[ 59894.266 ms] LOCK C5 A
+[ 59894.272 ms] GET C5 A value=4635 size=0
+[ 59894.275 ms] UNLOCK C5 A
+[ 59896.216 ms] LOCK P1 A
+[ 59896.222 ms] PUT P1 A value=4636 size=1
+[ 59896.229 ms] UNLOCK P1 A
+[ 59896.273 ms] LOCK C7 A
+[ 59896.281 ms] GET C7 A value=4636 size=0
+[ 59896.283 ms] UNLOCK C7 A
+[ 59897.195 ms] LOCK C10 A
+[ 59897.201 ms] wait_empty C10 A
+[ 59897.203 ms] UNLOCK C10 A
+[ 59905.212 ms] LOCK C5 A
+[ 59905.223 ms] wait_empty C5 A
+[ 59905.225 ms] UNLOCK C5 A
+[ 59907.215 ms] LOCK C7 A
+[ 59907.223 ms] wait_empty C7 A
+[ 59907.225 ms] UNLOCK C7 A
+[ 59913.256 ms] LOCK P3 A
+[ 59913.264 ms] PUT P3 A value=4637 size=1
+[ 59913.273 ms] UNLOCK P3 A
+[ 59913.313 ms] LOCK C9 A
+[ 59913.319 ms] GET C9 A value=4637 size=0
+[ 59913.322 ms] UNLOCK C9 A
+[ 59924.287 ms] LOCK C9 A
+[ 59924.297 ms] wait_empty C9 A
+[ 59924.300 ms] UNLOCK C9 A
+[ 59937.021 ms] LOCK P4 A
+[ 59937.029 ms] PUT P4 A value=4638 size=1
+[ 59937.036 ms] UNLOCK P4 A
+[ 59937.082 ms] LOCK C8 A
+[ 59937.088 ms] GET C8 A value=4638 size=0
+[ 59937.091 ms] UNLOCK C8 A
+[ 59955.602 ms] LOCK C8 A
+[ 59955.639 ms] wait_empty C8 A
+[ 59955.642 ms] UNLOCK C8 A
+[ 59955.670 ms] LOCK P2 A
+[ 59955.677 ms] PUT P2 A value=4639 size=1
+[ 59955.687 ms] UNLOCK P2 A
+[ 59955.718 ms] LOCK P1 A
+[ 59955.735 ms] PUT P1 A value=4640 size=2
+[ 59955.742 ms] UNLOCK P1 A
+[ 59955.748 ms] LOCK C6 A
+[ 59955.751 ms] GET C6 A value=4639 size=1
+[ 59955.754 ms] UNLOCK C6 A
+[ 59955.763 ms] LOCK C1 A
+[ 59955.770 ms] GET C1 A value=4640 size=0
+[ 59955.773 ms] UNLOCK C1 A
+[ 59964.418 ms] LOCK P3 A
+[ 59964.430 ms] PUT P3 A value=4641 size=1
+[ 59964.440 ms] UNLOCK P3 A
+[ 59964.489 ms] LOCK C2 A
+[ 59964.499 ms] GET C2 A value=4641 size=0
+[ 59964.502 ms] UNLOCK C2 A
+[ 59966.454 ms] LOCK C1 A
+[ 59966.465 ms] wait_empty C1 A
+[ 59966.467 ms] UNLOCK C1 A
+[ 59966.481 ms] wait_lock C6 A
+[ 59966.492 ms] LOCK C6 A
+[ 59966.495 ms] wait_empty C6 A
+[ 59966.497 ms] UNLOCK C6 A
+[ 59975.425 ms] LOCK C2 A
+[ 59975.435 ms] wait_empty C2 A
+[ 59975.438 ms] UNLOCK C2 A
+[ 59988.419 ms] LOCK P4 A
+[ 59988.429 ms] PUT P4 A value=4642 size=1
+[ 59988.439 ms] UNLOCK P4 A
+[ 59988.462 ms] LOCK C4 A
+[ 59988.472 ms] GET C4 A value=4642 size=0
+[ 59988.475 ms] UNLOCK C4 A
+[ 59999.517 ms] LOCK C4 A
+[ 59999.529 ms] wait_empty C4 A
+[ 59999.532 ms] UNLOCK C4 A
+[ 60003.536 ms] STOP
+[ 60003.647 ms] LOCK C5 A
+[ 60003.652 ms] UNLOCK C5 A
+[ 60003.661 ms] LOCK C10 A
+[ 60003.669 ms] UNLOCK C10 A
+[ 60003.695 ms] LOCK C1 A
+[ 60003.709 ms] UNLOCK C1 A
+[ 60003.800 ms] LOCK C7 A
+[ 60003.815 ms] UNLOCK C7 A
+[ 60003.895 ms] LOCK C2 A
+[ 60003.904 ms] UNLOCK C2 A
+[ 60003.959 ms] LOCK C3 A
+[ 60003.968 ms] UNLOCK C3 A
+[ 60003.994 ms] LOCK C4 A
+[ 60004.008 ms] UNLOCK C4 A
+[ 60004.042 ms] LOCK C9 A
+[ 60004.048 ms] UNLOCK C9 A
+[ 60004.075 ms] LOCK C6 A
+[ 60004.084 ms] UNLOCK C6 A
+[ 60004.108 ms] LOCK C8 A
+[ 60004.117 ms] UNLOCK C8 A
+THREAD P1 gets=0 puts=1160 empty_ms=0.000 full_ms=0.000 lock_ms=18.590 blocked_ms=18.590 in_flight=0
+THREAD P2 gets=0 puts=1160 empty_ms=0.000 full_ms=0.000 lock_ms=16.524 blocked_ms=16.524 in_flight=0
+THREAD P3 gets=0 puts=1161 empty_ms=0.000 full_ms=0.000 lock_ms=5.561 blocked_ms=5.561 in_flight=0
+THREAD P4 gets=0 puts=1161 empty_ms=0.000 full_ms=0.000 lock_ms=8.944 blocked_ms=8.944 in_flight=0
+THREAD C1 gets=467 puts=0 empty_ms=54912.960 full_ms=0.000 lock_ms=2.550 blocked_ms=54915.510 in_flight=0
+THREAD C2 gets=462 puts=0 empty_ms=54967.180 full_ms=0.000 lock_ms=4.152 blocked_ms=54971.332 in_flight=0
+THREAD C3 gets=463 puts=0 empty_ms=54964.779 full_ms=0.000 lock_ms=2.417 blocked_ms=54967.196 in_flight=0
+THREAD C4 gets=464 puts=0 empty_ms=54954.351 full_ms=0.000 lock_ms=3.256 blocked_ms=54957.607 in_flight=0
+THREAD C5 gets=466 puts=0 empty_ms=54931.958 full_ms=0.000 lock_ms=2.207 blocked_ms=54934.165 in_flight=0
+THREAD C6 gets=464 puts=0 empty_ms=54953.964 full_ms=0.000 lock_ms=1.409 blocked_ms=54955.373 in_flight=0
+THREAD C7 gets=462 puts=0 empty_ms=54962.098 full_ms=0.000 lock_ms=2.150 blocked_ms=54964.248 in_flight=0
+THREAD C8 gets=464 puts=0 empty_ms=54940.904 full_ms=0.000 lock_ms=2.271 blocked_ms=54943.175 in_flight=0
+THREAD C9 gets=463 puts=0 empty_ms=54961.063 full_ms=0.000 lock_ms=3.092 blocked_ms=54964.154 in_flight=0
+THREAD C10 gets=467 puts=0 empty_ms=54908.025 full_ms=0.000 lock_ms=3.172 blocked_ms=54911.197 in_flight=0
+BUFFER A capacity=5 size=0 puts=4642 gets=4642
+SUMMARY duration_s=60.003524 gets=4642 puts=4642 terminal_gets=4642 throughput=77.362 terminal_throughput=77.362 wait_events=5313 avg_wait_ms=103.432 avg_residence_ms=0.099 blocked_ms=549533.576 empty_ms=549457.282 full_ms=0.000 lock_ms=76.294 deadlocks=0 logical_deadlocks=0 deadlocks_per_min=0.0000 cpu_s=0.015625 cpu_pct=0.026 invariants=OK

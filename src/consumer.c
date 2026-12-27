@@ -11,7 +11,8 @@ void *consumer(void *arg) {
     }
     // Çıkış tamponu tanımlıysa tüketici, veriyi işleyip başka tampona yazan dönüştürücüdür.
     if (spec->out >= 0) {
-        while (convert(w, spec)) {
+        // Tampon çevrimindeyse kilidi tutan yol, değilse kilitsiz işleyen yol kullanılır.
+        while (spec->holds ? convert(w, spec) : relay(w, spec)) {
             /* Dönüşümü tamamla veya koşullar değişince yeniden dene. */
         }
     } else {

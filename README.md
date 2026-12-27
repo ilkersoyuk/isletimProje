@@ -25,7 +25,7 @@ mingw32-make test
 mingw32-make clean
 ```
 
-Uygulamayı bir konsoldan yapılandırma yolu vererek çalıştırın. `make test` ve deney araçları geliştirme klasöründedir ve Python 3.8+ gerekir. Teslim ZIP’inde normal `make` hedefi kullanılır; ikili, testler ve rapor araçları arşivde bulunmaz.
+Uygulamayı bir konsoldan yapılandırma yolu vererek çalıştırın. Derleme ve çalıştırma için `make` yeterlidir. Otomatik testler ve deney betikleri (Python 3.8+) yalnız GitHub deposundadır: https://github.com/ilkersoyuk/isletimProje
 
 ## Yapılandırma
 
@@ -36,20 +36,22 @@ Uygulamayı bir konsoldan yapılandırma yolu vererek çalıştırın. `make tes
 - `t:60`: Çalışma süresi (saniye). En az üç işçi, en az bir üretici ve bir tüketici; her işçinin hem bağlantısı hem süresi gerekli.
 - `//` ile başlayan kısım yorumdur. Bildirimlerin sırası serbesttir. Ters yönlü dönüştürücüler giriş ve çıkış kilitlerini ters sırada isteyebilir; ayrı kilitlenme tetik satırı yoktur.
 
-Her tamponun kendi mutex'i ve boş/dolu koşulları vardır. Dönüştürücü kaynağı, hedefte yer olduğu doğrulanana kadar değiştirmez; seçilen kurban kendi kilidini bırakıp tekrar dener. Tüm işçiler boş/dolu koşulunda beklerken iki saniye GET/PUT yoksa `LOGICAL_DEADLOCK` yazılır.
+Her tamponun kendi mutex'i ve boş/dolu koşulları vardır. Dönüştürücü kaynağı, hedefte yer olduğu doğrulanana kadar değiştirmez; seçilen kurban kendi kilidini bırakıp tekrar dener. Bir tampon çevriminde (A→B ve B→A) olmayan dönüştürücü öğeyi aldığı anda kilidi bırakır ve kilitsiz işler. Aynı işçiler iki saniye boyunca hiçbir işçinin uyandıramayacağı boş/dolu beklemesinde kalırsa `LOGICAL_DEADLOCK` yazılır; sistemin geri kalanı çalışıyor olsa da tespit edilir.
+
+Her kilitlenme tespitinde döngü (`DEADLOCK`), her üyenin tuttuğu ve istediği tampon (`WAITFOR`), bloke işçiler ve bekleme nedenleri (`BLOCKED`) ile tampon başına mutex bekleyen işçi sayısı (`CONTENTION`) yazdırılır.
 
 `--quiet` ayrıntılı günlükleri kapatır; kilitlenme ve özet görünür kalır. `--no-recovery` ilk kilitlenmede temiz çıkış yapar. Çıkış kodları: 0 normal, 2 seçenek/yapılandırma hatası, 3 çalışma hatası, 4 değişmez ihlali, 5 çıktı hatası, 6 kurtarmasız kilitlenme.
 
 ## Ölçüm ve doğrulama
 
-`python3 tools/run_experiments.py --runs 3` beş 60 saniyelik deneyi üçer kez, Deney 2'yi ayrıca üç sessiz koşuda, Deney 3'ü ayrıca üç kurtarmasız koşuda ve yönergedeki örneği 20 saniye çalıştırır. `--runs` 3–5 tekrar kabul eder. Süreçler çakışmaz. Ham günlük FIFO, kapasite, sahiplik ve sayaç denetiminde kullanılır; diskte yalnızca ilk/son kesitler, kritik olaylar ve SUMMARY tutulur. Tekil koşular `outputs/ozet.csv` dosyasındadır. Yeni ölçüm mevcut dosyaların üzerine yazar.
+Depodaki `tools/run_experiments.py --runs 3` betiği beş 60 saniyelik deneyi üçer kez, Deney 2'yi ayrıca üç sessiz koşuda, Deney 3'ü ayrıca üç kurtarmasız koşuda ve yönergedeki örneği 20 saniye çalıştırır. `--runs` 3–5 tekrar kabul eder. Süreçler çakışmaz. Ham günlük FIFO, kapasite, sahiplik ve sayaç denetiminde kullanılır; diskte yalnızca ilk/son kesitler, kritik olaylar ve SUMMARY tutulur. Tekil koşuların değerleri depodaki `outputs/ozet.csv` dosyasındadır. Yeni ölçüm mevcut dosyaların üzerine yazar.
 
 Verim saniyedeki başarılı tampon alımıdır (`GET/s`); hattın sonundaki tüketim ayrıca `terminal_throughput` olarak ölçülür. `avg_residence_ms` bir öğenin tamponda kalma süresi, `avg_wait_ms` bir bloke olma dilimi başına ortalama, `blocked_ms` tüm işçilerin toplamıdır. `deadlocks_per_min` gerçek mutex çevrimlerini esas alır. `cpu_pct` süreç CPU süresinin duvar saatine oranıdır ve platformun zamanlayıcı çözünürlüğüne bağlıdır. Windows'ta bu sayaç yaklaşık 15,6 ms çözünürlüklüdür ve işçiler çoğunlukla uyuduğu için değerler çok küçüktür; karşılaştırmada verim ve bloke süreleri esas alınmalıdır.
 
-## Teslim
+## Dizin yapısı
 
-- `docs/REPORT.pdf`: Teknik rapor; kısa terminal çıktıları `outputs/` altında.
-- `TESLIM_ONIZLEME.zip`: Kaynaklar, Makefile, yapılandırmalar, rapor ve kısa terminal çıktıları. Kimlik bilgileri eksikken yüklenmemelidir.
-- `docs/grup.json`: Grup adını, teslim dizini için öğrenci numarasını ve üç gerçek üyenin adını yazın. `pymupdf` kurulu Python ile `python tools/build_delivery.py` çalıştırıldığında rapor ve grup adlı ZIP yeniden hazırlanır. Windows yazı tipleri otomatik seçilir; diğer ortamlarda `REPORT_FONT_DIR` arabirimi için betiğe bakın.
-- Grup temsilcisi GitHub deposunu grup adıyla paylaşmalı ve ders yürütücüleri/yardımcılarına okuma erişimi vermelidir. Diğer iki üye kendi hesabıyla en az bir gerçek commit yapmalıdır. Son ZIP SABİS'e yüklenmelidir. Bunlar bu yerel paket tarafından gerçekleştirilmez.
-- Yönergede teslim tarihi: **27 Aralık 2026, 23:59**.
+- `Makefile`: `make` ile derler, `make clean` ile temizler.
+- `src/`: C kaynakları; ortak yardımcılar `src/common/` altındadır.
+- `configs/`: Örnek ve beş deney yapılandırması.
+- `docs/REPORT.pdf`: Teknik rapor.
+- `outputs/`: Derleme ve deney çalıştırmalarının terminal çıktıları.

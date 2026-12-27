@@ -108,13 +108,23 @@ static bool acquire(Worker *w, int r) {
     return false;
 }
 
+/* Dolu ve boş kontrolleri; tamponun mutex'i tutulurken çağrılır. */
+static bool is_full(const Buffer *b) {
+    return b->size == b->capacity;
+}
+
+// Okunacak öğe var mı kontrolü.
+static bool is_empty(const Buffer *b) {
+    return b->size == 0;
+}
+
 /* Tek tampon kilidiyle çağrılır. Koşul beklemesi o kilidi atomik
    bırakıp yeniden alır; sahte uyanmada while doluluğu tekrar sınar. */
 static bool wait_for(Worker *w, int r, bool put) {
     Simulation *s = w->sim;
     Buffer *b = &s->buffers[r];
     // Koşul her uyanışta yeniden sınanır (sahte uyanmalara karşı güvenli).
-    while (active(s) && (put ? b->size == b->capacity : b->size == 0)) {
+    while (active(s) && (put ? is_full(b) : is_empty(b))) {
         waiting(w, put ? FULL : EMPTY, r);
         // Beklerken mutex serbest kalır; sahiplik kaydı da silinir.
         disown(w, r);
@@ -147,7 +157,7 @@ static void enqueue(Worker *w, int r, int64_t value) {
 }
 
 /* Kaynak boş olmamalı ve kilit tutulmalı; FIFO başı tam bir kez çıkar. */
-static void dequeue(Worker *w, int r) {
+static int64_t dequeue(Worker *w, int r) {
     Simulation *s = w->sim;
     Buffer *b = &s->buffers[r];
     // FIFO başındaki öğe alınır.
@@ -165,6 +175,7 @@ static void dequeue(Worker *w, int r) {
     }
     // Yer bekleyen bir üreticiyi uyandır.
     pthread_cond_signal(&b->not_full);
+    return item.value;
 }
 
 /* Normal üretim ve uç tüketim yalnız bir tamponun mutex'ini kullanır. */
@@ -185,7 +196,40 @@ bool transfer(Worker *w, int r, bool put) {
     return ok;
 }
 
+/* Dönüştürülen değer: taşmayı önlemek için asal sayıya göre mod alınır. */
+static int64_t transform(int64_t value) {
+    return (value + 1) % INT64_C(1000000007);
+}
+
+/* Tampon çevriminde olmayan dönüştürücü (A→B, geri dönüş yok). Öğe alınır alınmaz
+   kaynaktan silinir; işlem süresi boyunca hiçbir mutex tutulmaz. Kapanış bu arada
+   gelirse öğe in_flight sayacında görünür, böylece sayaç denetimi kayıpsız kalır. */
+bool relay(Worker *w, const WorkerSpec *spec) {
+    if (!acquire(w, spec->in)) {
+        return false;
+    }
+    bool ok = wait_for(w, spec->in, false);
+    int64_t value = ok ? dequeue(w, spec->in) : 0;
+    release(w, spec->in);
+    if (!ok) {
+        return false;
+    }
+    w->in_flight = 1;
+    if (!worker_delay(w->sim, (unsigned)spec->period) || !acquire(w, spec->out)) {
+        return false;
+    }
+    ok = wait_for(w, spec->out, true);
+    if (ok) {
+        enqueue(w, spec->out, transform(value));
+        w->in_flight = 0;
+    }
+    release(w, spec->out);
+    return ok;
+}
+
 /* Dönüştürücü kaynağı tutup işlem süresini geçirir ve ardından hedefi ister.
+   Yalnız tampon çevrimindeki (A→B ve B→A) dönüştürücüler bu yolu kullanır; ödevdeki
+   yapay kilitlenme bu tut-ve-bekle düzeniyle oluşur.
    GET ancak iki kilit ve boş yer varken kesinleşir: iptalde öğe FIFO'da kalır.
    Dolu hedefte koşul beklemeden önce giriş bırakılır. Aynı tampon rotasyonu
    tek kilit altında yapılır ve dolu tampon için de güvenlidir. */
@@ -202,7 +246,7 @@ bool convert(Worker *w, const WorkerSpec *spec) {
         return false;
     }
     // Aktarılacak değer: baştaki öğenin dönüştürülmüş hâli (öğe henüz kuyruktan çıkarılmadı).
-    int64_t value = (s->buffers[in].data[s->buffers[in].first].value + 1) % INT64_C(1000000007);
+    int64_t value = transform(s->buffers[in].data[s->buffers[in].first].value);
     // 2) Hedef tamponun kilidi istenir. Alınamazsa (kurban seçildi) kaynak bırakılır ve öğe FIFO'da kalır.
     if (in != out && !acquire(w, out)) {
         bool retry = atomic_load(&w->retry);
@@ -214,7 +258,7 @@ bool convert(Worker *w, const WorkerSpec *spec) {
         return retry && worker_delay(s, RECOVERY_BACKOFF_MS);
     }
     // Hedef doluysa kaynak kilidi bırakılır ve yalnız hedefte yer beklenir; sonra işlem baştan denenir.
-    if (in != out && s->buffers[out].size == s->buffers[out].capacity) {
+    if (in != out && is_full(&s->buffers[out])) {
         release(w, in);
         bool ok = wait_for(w, out, true);
         release(w, out);

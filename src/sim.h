@@ -21,7 +21,7 @@
 #define MONITOR_MS 5U
 // Zamanlı kilit beklemesinin ve uykunun dilimi (ms); her dilimde durdurma/geri çekilme denetlenir.
 #define LOCK_SLICE_MS 20U
-// Tüm işçiler bloke iken bu kadar ms ilerleme olmazsa mantıksal kilitlenme bildirilir.
+// Aynı işçiler bu kadar ms uyandırılamaz durumda kalırsa mantıksal kilitlenme bildirilir.
 #define LOGICAL_IDLE_MS 2000U
 // Kilitlenme kurbanının kilidi bıraktıktan sonra yeniden denemeden önce beklediği süre (ms).
 #define RECOVERY_BACKOFF_MS 2U
@@ -33,6 +33,7 @@ typedef struct {
     char id[12];             /* P veya C ile başlayan benzersiz işçi kimliği. */
     int in, out;             /* Tampon indeksleri; bağlantı yoksa NO_RESOURCE. */
     int period;              /* Üretim aralığı veya işlem süresi, milisaniye. */
+    bool holds;              /* Dönüştürücü bir tampon çevrimindeyse kaynak kilidini işlem boyunca tutar. */
 } WorkerSpec;
 
 typedef struct {
@@ -66,6 +67,7 @@ typedef struct {
     atomic_bool retry;       /* Monitör ister, tampon kilitlerini işçinin kendisi bırakır. */
     uint64_t wait_start, waits[WAIT_COUNT], blocked[WAIT_COUNT]; /* İşçiye özel ölçümler. */
     uint64_t gets, puts, residence; /* GET/PUT sayısı ve alınan öğelerin toplam bekleme ns'si. */
+    uint64_t in_flight;      /* Kaynaktan alınmış, henüz hedefe yazılmamış öğe (0 veya 1). */
 } Worker;
 
 typedef struct Simulation {
@@ -95,7 +97,9 @@ bool worker_delay(const Simulation *s, unsigned ms);
 void waiting(Worker *w, Wait reason, int resource);
 // Tek tamponlu üretim (put=true) veya uç tüketim (put=false).
 bool transfer(Worker *w, int resource, bool put);
-// Giriş tamponundan alıp işleyerek çıkış tamponuna yazan dönüştürücü adımı.
+// Çevrimde olmayan dönüştürücü adımı: al, kilidi bırak, işle, hedefe yaz.
+bool relay(Worker *w, const WorkerSpec *spec);
+// Çevrimdeki dönüştürücü adımı: kaynak kilidini tutarken işleyip hedefi ister.
 bool convert(Worker *w, const WorkerSpec *spec);
 // Süre bitene veya kilitlenme nedeniyle durdurulana kadar kilitlenme izleme döngüsü.
 void scan_until_stop(Simulation *s);

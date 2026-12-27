@@ -18,8 +18,13 @@ all: $(TARGET)
 $(TARGET): $(SOURCES) src/sim.h src/common/utils.h
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $(SOURCES) $(LDLIBS)
 
+# Testler yalnız GitHub deposunda bulunur; teslim arşivinde bu hedef bilgi verip geçer.
 test: $(TARGET)
+ifneq ($(wildcard tests/test_system.py),)
 	$(PYTHON) tests/test_system.py
+else
+	@echo Testler bu arsivde yok, GitHub deposundadir.
+endif
 
 clean:
 	$(RM) simulator simulator.exe

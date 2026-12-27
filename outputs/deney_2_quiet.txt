@@ -1,24 +1,24 @@
 [     0.000 ms] START seconds=60 workers=20 quiet=1 recovery=1
-[ 60004.911 ms] STOP
-THREAD P1 gets=0 puts=5521 empty_ms=0.000 full_ms=0.000 lock_ms=100.583 blocked_ms=100.583
-THREAD P2 gets=0 puts=5523 empty_ms=0.000 full_ms=0.000 lock_ms=63.106 blocked_ms=63.106
-THREAD P3 gets=0 puts=5523 empty_ms=0.000 full_ms=0.000 lock_ms=73.677 blocked_ms=73.677
-THREAD P4 gets=0 puts=5524 empty_ms=0.000 full_ms=0.000 lock_ms=57.493 blocked_ms=57.493
-THREAD P5 gets=0 puts=5524 empty_ms=0.000 full_ms=0.000 lock_ms=69.467 blocked_ms=69.467
-THREAD P6 gets=0 puts=5524 empty_ms=0.000 full_ms=0.000 lock_ms=71.940 blocked_ms=71.940
-THREAD P7 gets=0 puts=5523 empty_ms=0.000 full_ms=0.000 lock_ms=82.754 blocked_ms=82.754
-THREAD P8 gets=0 puts=5524 empty_ms=0.000 full_ms=0.000 lock_ms=85.756 blocked_ms=85.756
-THREAD P9 gets=0 puts=5523 empty_ms=0.000 full_ms=0.000 lock_ms=90.142 blocked_ms=90.142
-THREAD P10 gets=0 puts=5524 empty_ms=0.000 full_ms=0.000 lock_ms=77.722 blocked_ms=77.722
-THREAD C1 gets=5524 puts=0 empty_ms=41.612 full_ms=0.000 lock_ms=50.879 blocked_ms=92.492
-THREAD C2 gets=5524 puts=0 empty_ms=56.320 full_ms=0.000 lock_ms=73.852 blocked_ms=130.171
-THREAD C3 gets=5522 puts=0 empty_ms=40.186 full_ms=0.000 lock_ms=71.462 blocked_ms=111.648
-THREAD C4 gets=5522 puts=0 empty_ms=47.672 full_ms=0.000 lock_ms=61.426 blocked_ms=109.097
-THREAD C5 gets=5525 puts=0 empty_ms=50.903 full_ms=0.000 lock_ms=66.153 blocked_ms=117.056
-THREAD C6 gets=5524 puts=0 empty_ms=37.526 full_ms=0.000 lock_ms=50.701 blocked_ms=88.227
-THREAD C7 gets=5523 puts=0 empty_ms=41.742 full_ms=0.000 lock_ms=75.024 blocked_ms=116.766
-THREAD C8 gets=5523 puts=0 empty_ms=40.151 full_ms=0.000 lock_ms=56.479 blocked_ms=96.630
-THREAD C9 gets=5521 puts=0 empty_ms=55.310 full_ms=0.000 lock_ms=77.319 blocked_ms=132.629
-THREAD C10 gets=5523 puts=0 empty_ms=46.714 full_ms=0.000 lock_ms=55.162 blocked_ms=101.876
-BUFFER A capacity=20 size=2 puts=55233 gets=55231
-SUMMARY duration_s=60.004909 gets=55231 puts=55233 terminal_gets=55231 throughput=920.441 terminal_throughput=920.441 wait_events=51629 avg_wait_ms=0.036 avg_residence_ms=1.817 blocked_ms=1869.232 empty_ms=458.136 full_ms=0.000 lock_ms=1411.096 deadlocks=0 logical_deadlocks=0 deadlocks_per_min=0.0000 cpu_s=0.031250 cpu_pct=0.052 invariants=OK
+[ 60000.630 ms] STOP
+THREAD P1 gets=0 puts=5466 empty_ms=0.000 full_ms=0.000 lock_ms=94.638 blocked_ms=94.638 in_flight=0
+THREAD P2 gets=0 puts=5467 empty_ms=0.000 full_ms=0.000 lock_ms=100.443 blocked_ms=100.443 in_flight=0
+THREAD P3 gets=0 puts=5469 empty_ms=0.000 full_ms=0.000 lock_ms=97.106 blocked_ms=97.106 in_flight=0
+THREAD P4 gets=0 puts=5468 empty_ms=0.000 full_ms=0.000 lock_ms=98.540 blocked_ms=98.540 in_flight=0
+THREAD P5 gets=0 puts=5468 empty_ms=0.000 full_ms=0.000 lock_ms=106.735 blocked_ms=106.735 in_flight=0
+THREAD P6 gets=0 puts=5468 empty_ms=0.000 full_ms=0.000 lock_ms=81.058 blocked_ms=81.058 in_flight=0
+THREAD P7 gets=0 puts=5468 empty_ms=0.000 full_ms=0.000 lock_ms=83.478 blocked_ms=83.478 in_flight=0
+THREAD P8 gets=0 puts=5468 empty_ms=0.000 full_ms=0.000 lock_ms=74.233 blocked_ms=74.233 in_flight=0
+THREAD P9 gets=0 puts=5468 empty_ms=0.000 full_ms=0.000 lock_ms=86.403 blocked_ms=86.403 in_flight=0
+THREAD P10 gets=0 puts=5469 empty_ms=0.000 full_ms=0.000 lock_ms=100.115 blocked_ms=100.115 in_flight=0
+THREAD C1 gets=5468 puts=0 empty_ms=15.427 full_ms=0.000 lock_ms=76.229 blocked_ms=91.655 in_flight=0
+THREAD C2 gets=5467 puts=0 empty_ms=16.260 full_ms=0.000 lock_ms=70.572 blocked_ms=86.832 in_flight=0
+THREAD C3 gets=5468 puts=0 empty_ms=15.473 full_ms=0.000 lock_ms=93.869 blocked_ms=109.342 in_flight=0
+THREAD C4 gets=5467 puts=0 empty_ms=19.275 full_ms=0.000 lock_ms=42.833 blocked_ms=62.108 in_flight=0
+THREAD C5 gets=5467 puts=0 empty_ms=20.143 full_ms=0.000 lock_ms=67.956 blocked_ms=88.099 in_flight=0
+THREAD C6 gets=5467 puts=0 empty_ms=19.917 full_ms=0.000 lock_ms=74.508 blocked_ms=94.425 in_flight=0
+THREAD C7 gets=5467 puts=0 empty_ms=24.316 full_ms=0.000 lock_ms=72.926 blocked_ms=97.242 in_flight=0
+THREAD C8 gets=5467 puts=0 empty_ms=19.286 full_ms=0.000 lock_ms=81.727 blocked_ms=101.013 in_flight=0
+THREAD C9 gets=5468 puts=0 empty_ms=25.177 full_ms=0.000 lock_ms=32.383 blocked_ms=57.560 in_flight=0
+THREAD C10 gets=5468 puts=0 empty_ms=14.185 full_ms=0.000 lock_ms=87.104 blocked_ms=101.289 in_flight=0
+BUFFER A capacity=20 size=5 puts=54679 gets=54674
+SUMMARY duration_s=60.000619 gets=54674 puts=54679 terminal_gets=54674 throughput=911.224 terminal_throughput=911.224 wait_events=42095 avg_wait_ms=0.043 avg_residence_ms=6.939 blocked_ms=1812.313 empty_ms=189.458 full_ms=0.000 lock_ms=1622.855 deadlocks=0 logical_deadlocks=0 deadlocks_per_min=0.0000 cpu_s=0.031250 cpu_pct=0.052 invariants=OK
