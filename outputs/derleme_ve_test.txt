@@ -11,18 +11,3 @@ This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.
 rm -f simulator simulator.exe
 gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -fexec-charset=UTF-8 -pthread -static -o simulator.exe src/main.c src/config.c src/buffer.c src/monitor.c src/worker.c src/producer.c src/consumer.c src/common/utils.c -pthread -lwinmm
-python tests/test_system.py
-test_acyclic_converter_releases_input_before_processing (__main__.SystemTest.test_acyclic_converter_releases_input_before_processing) ... ok
-test_all_empty_or_full_is_reported (__main__.SystemTest.test_all_empty_or_full_is_reported) ... ok
-test_chain_pipeline (__main__.SystemTest.test_chain_pipeline) ... ok
-test_fifo_capacity_and_totals (__main__.SystemTest.test_fifo_capacity_and_totals) ... ok
-test_no_recovery_exits_on_real_cycle (__main__.SystemTest.test_no_recovery_exits_on_real_cycle) ... ok
-test_partial_logical_deadlock_is_reported (__main__.SystemTest.test_partial_logical_deadlock_is_reported) ... ok
-test_quiet_preserves_summary_and_measures_residence (__main__.SystemTest.test_quiet_preserves_summary_and_measures_residence) ... ok
-test_real_cycle_recovers_without_losing_items (__main__.SystemTest.test_real_cycle_recovers_without_losing_items) ... ok
-test_rejects_unresolved_duplicate_and_invalid_setup (__main__.SystemTest.test_rejects_unresolved_duplicate_and_invalid_setup) ... ok
-
-----------------------------------------------------------------------
-Ran 9 tests in 12.433s
-
-OK

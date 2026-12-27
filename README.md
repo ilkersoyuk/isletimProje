@@ -11,7 +11,6 @@ make
 ./simulator configs/ornek.cfg
 ./simulator --quiet configs/deney_2.cfg
 ./simulator --no-recovery configs/deney_3.cfg
-make test
 make clean
 ```
 
@@ -21,11 +20,10 @@ Windows (MinGW-w64 GCC, Windows pthread kitaplığı ve GNU Make):
 mingw32-make
 .\simulator.exe configs/ornek.cfg
 .\simulator.exe --no-recovery configs/deney_3.cfg
-mingw32-make test
 mingw32-make clean
 ```
 
-Uygulamayı bir konsoldan yapılandırma yolu vererek çalıştırın. Derleme ve çalıştırma için `make` yeterlidir. Otomatik testler ve deney betikleri (Python 3.8+) yalnız GitHub deposundadır: https://github.com/ilkersoyuk/isletimProje
+Uygulamayı bir konsoldan yapılandırma yolu vererek çalıştırın. Derleme ve çalıştırma için `make` yeterlidir.
 
 ## Yapılandırma
 
@@ -44,7 +42,7 @@ Her kilitlenme tespitinde döngü (`DEADLOCK`), her üyenin tuttuğu ve istediğ
 
 ## Ölçüm ve doğrulama
 
-Depodaki `tools/run_experiments.py --runs 3` betiği beş 60 saniyelik deneyi üçer kez, Deney 2'yi ayrıca üç sessiz koşuda, Deney 3'ü ayrıca üç kurtarmasız koşuda ve yönergedeki örneği 20 saniye çalıştırır. `--runs` 3–5 tekrar kabul eder. Süreçler çakışmaz. Ham günlük FIFO, kapasite, sahiplik ve sayaç denetiminde kullanılır; diskte yalnızca ilk/son kesitler, kritik olaylar ve SUMMARY tutulur. Tekil koşuların değerleri depodaki `outputs/ozet.csv` dosyasındadır. Yeni ölçüm mevcut dosyaların üzerine yazar.
+Her deney `configs/deney_N.cfg` dosyasıyla 60 saniye çalışır. Rapordaki değerler her deneyin üç koşusunun ortalamasıdır; tekil koşular `outputs/ozet.csv` dosyasındadır.
 
 Verim saniyedeki başarılı tampon alımıdır (`GET/s`); hattın sonundaki tüketim ayrıca `terminal_throughput` olarak ölçülür. `avg_residence_ms` bir öğenin tamponda kalma süresi, `avg_wait_ms` bir bloke olma dilimi başına ortalama, `blocked_ms` tüm işçilerin toplamıdır. `deadlocks_per_min` gerçek mutex çevrimlerini esas alır. `cpu_pct` süreç CPU süresinin duvar saatine oranıdır ve platformun zamanlayıcı çözünürlüğüne bağlıdır. Windows'ta bu sayaç yaklaşık 15,6 ms çözünürlüklüdür ve işçiler çoğunlukla uyuduğu için değerler çok küçüktür; karşılaştırmada verim ve bloke süreleri esas alınmalıdır.
 
